@@ -81,7 +81,7 @@ if(!PRE){app.innerHTML=`
 
 <section class="t-hero" id="top">
   <h1 class="t-h t-h1">Built to sell, until<br class="t-mbr"> the last unit${sq}</h1>
-  <p class="t-lead"><span class="t-dl">We build and run everything that sells a development, end to end: from empty plot to signed contract. One owner, accountable until the last unit sells.</span><span class="t-ml"><span>We build and run everything that sells a development, from plot to signed contract.</span> <span>One owner, accountable until sold out.</span></span></p>
+  <p class="t-lead"><span class="t-s">We build and run everything that sells a development, <span class="t-dl">end to end: </span>from <span class="t-dl">empty </span>plot to signed contract.</span> <span class="t-s">One owner, accountable until sold out.</span></p>
   <div class="t-btns"><a class="t-pill t-dark" href="#analyse" data-path="sell">Analyse my project</a><a class="t-pill t-light t-hidem" href="#projects">Sold projects</a></div>
   <div class="t-stats"><i class="t-av ph-av"></i><span><b>Tomas Paulaitis</b><br>Founder</span><span><b>700+</b> units sold</span><span class="t-sd"><b>12</b> developments</span><span><b>12</b> years experience</span><span class="t-sd"><b>★ 5.0</b> 44 reviews</span></div>
   <div class="t-hby"><i class="t-av ph-av"></i><div><b>Tomas Paulaitis</b>, Founder · <b>700+</b> units sold in <b>12</b> years</div></div>
@@ -134,6 +134,7 @@ if(!PRE){app.innerHTML=`
 
 <section class="t-sec" id="projects"><div class="t-w">
   <div class="t-row"><h2 class="t-h t-h2">Sold to the last unit${sq}</h2><div class="t-pnav"><button type="button" aria-label="Previous projects">‹</button><button type="button" aria-label="Next projects">›</button></div></div>
+  <p class="t-pnote"><b>352 homes across 12 developments</b>, every one sold out. The rest of the 700+ were resale homes, sold one by one.</p>
   <div class="t-proj" aria-label="Sold projects">${P.map(p=>`<article><div class="t-img ${p[2]}"><img src="img/p${p[2].slice(-2)}.webp" alt="${p[0]}: ${p[1].toLowerCase()}, sold out" loading="lazy" decoding="async"></div><div><h3>${p[0]}</h3><p>${p[1]} · sold out</p><span class="t-meter"><i></i></span></div></article>`).join('')}</div>
 </div></section>
 
@@ -146,9 +147,9 @@ if(!PRE){app.innerHTML=`
       <div><span class="t-kick">Already selling</span><h3 class="t-h t-h3">Find where buyers stall. Improve the whole system.</h3><a class="t-pill t-dark" href="#analyse" data-path="sell">Analyse my project</a></div></div>
   </div>
   <div class="t-ace"><h3>Every engagement runs on ACE.</h3><p>Assess the situation first, choose the right path, then execute. Whichever door you come in through.</p>
-    <ol><li><h4><b>A</b>Assess</h4><p>Every stakeholder, every part, every number. We see the whole situation before anything changes.</p></li><li class="t-arr" aria-hidden="true">→</li>
-      <li><h4><b>C</b>Choose</h4><p>The right path for your project: what to build first, and in what order.</p></li><li class="t-arr" aria-hidden="true">→</li>
-      <li class="t-dark"><h4><b>E</b>Execute</h4><p>Built, connected and measured, all the way to the deposit.</p></li></ol></div>
+    <ol><li><h4><b aria-hidden="true">A</b> Assess</h4><p>Every stakeholder, every part, every number. We see the whole situation before anything changes.</p></li><li class="t-arr" aria-hidden="true">→</li>
+      <li><h4><b aria-hidden="true">C</b> Choose</h4><p>The right path for your project: what to build first, and in what order.</p></li><li class="t-arr" aria-hidden="true">→</li>
+      <li class="t-dark"><h4><b aria-hidden="true">E</b> Execute</h4><p>Built, connected and measured, all the way to the deposit.</p></li></ol></div>
 </div></section>
 
 <section class="t-sec" id="reviews"><div class="t-w">
@@ -188,7 +189,7 @@ if(!PRE){app.innerHTML=`
     <div><h4>Reviews</h4><span class="t-h" style="font-size:2.25rem">5.0 ★</span><span class="t-dim">From 44 Google reviews</span><a href="https://maps.app.goo.gl/iYFMU8v8U5wKYY7L6" target="_blank" rel="noopener" style="text-decoration:underline">Read them on Google →</a></div>
   </div>
   <span class="t-word">THE LAST UNIT${sq}</span>
-  <div class="t-legal"><span>© 2026 The Last Unit</span><span><a href="#privacy" data-legal="privacy">Privacy</a><a href="#terms" data-legal="terms">Terms</a><a href="#cookies" data-legal="cookies">Cookies</a></span></div>
+  <div class="t-legal"><span>© 2026 The Last Unit</span><span><a href="privacy.html" data-legal="privacy">Privacy</a><a href="terms.html" data-legal="terms">Terms</a><a href="cookies.html" data-legal="cookies">Cookies</a></span></div>
 </div></footer>
 <dialog class="t-dlg" id="t-legal" aria-labelledby="t-legal-h"><div class="t-dlgin"><button type="button" class="t-dlgx" aria-label="Close">×</button><div class="t-dlgbody"></div></div></dialog>`;
 
@@ -210,7 +211,7 @@ app.querySelectorAll('[data-art]').forEach(slot=>{
   const fill=()=>pr.querySelectorAll('img[data-src]').forEach(im=>{im.src=im.dataset.src;im.removeAttribute('data-src');});
   if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>{if(es.some(x=>x.isIntersecting)){fill();io.disconnect();}},{rootMargin:'800px 0px'});io.observe(pr);}else fill();}}
 /* footer socials: LinkedIn live, Facebook hidden until its link is set */
-app.querySelectorAll('.t-foot a[aria-label]').forEach(a=>{const l=a.getAttribute('aria-label');if(l==='LinkedIn'){a.href='https://www.linkedin.com/in/tomaspaulaitis';a.target='_blank';a.rel='noopener';}else if(l==='Facebook'&&!SOCIAL.facebook){a.style.display='none';}});
+app.querySelectorAll('.t-foot a[aria-label]').forEach(a=>{const l=a.getAttribute('aria-label');if(l==='LinkedIn'){a.href='https://www.linkedin.com/in/tomaspaulaitis';a.target='_blank';a.rel='noopener';}else if(!SOCIAL[l.toLowerCase()]){a.remove();}});
 
 
 /* photos load when they come near the screen */
@@ -342,7 +343,7 @@ function showQ(){const L=QS[path],n=L.length;let h;
     h=`<div class="t-qtop"><span>Last step</span><span class="t-qbar"><i style="width:100%"></i></span></div><h3>Where should we send your Project Review?</h3>
       <div class="t-qnums t-qwho"><label>Your name<input type="text" data-w="name" autocomplete="name" maxlength="80" value="${esc(who.name)}"></label><label>Email<input type="email" data-w="email" autocomplete="email" maxlength="120" placeholder="you@company.com" value="${esc(who.email)}"></label><label>Phone, for calls or messages<input type="tel" data-w="phone" autocomplete="tel" maxlength="24" placeholder="+370 600 00000" value="${esc(who.phone)}"></label><label>Note (optional)<input type="text" data-w="note" maxlength="300" placeholder="Anything we should know" value="${esc(who.note)}"></label></div>`;
   }
-  qs.innerHTML=h+`<small class="t-err" role="alert"></small>${step<n?'':'<p class="t-consent">By sending, you agree that we use these details to prepare your Project Review and contact you about it. See our <a href="#privacy" data-legal="privacy">privacy policy</a>.</p>'}<div class="t-qnav"><button type="button" class="t-pill t-light" data-go="-1">← Back</button><button type="button" class="t-pill t-dark" data-go="1">${step<n?'Next →':'Send my answers →'}</button></div>`;
+  qs.innerHTML=h+`<small class="t-err" role="alert"></small>${step<n?'':'<p class="t-consent">By sending, you agree that we use these details to prepare your Project Review and contact you about it. See our <a href="privacy.html" data-legal="privacy">privacy policy</a>.</p>'}<div class="t-qnav"><button type="button" class="t-pill t-light" data-go="-1">← Back</button><button type="button" class="t-pill t-dark" data-go="1">${step<n?'Next →':'Send my answers →'}</button></div>`;
   const f=qs.querySelector('input');if(f&&matchMedia('(hover:hover)').matches)f.focus({preventScroll:true});
   const r=form.getBoundingClientRect();if(r.top<88)window.scrollBy({top:r.top-104,behavior:'smooth'});}
 function fail(m){qs.querySelector('.t-err').textContent=m;return false;}
