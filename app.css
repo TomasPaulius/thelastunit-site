@@ -778,3 +778,8 @@ body.t-lock{overflow:hidden}
   .t-fq p{font-size:1rem}
 }
 .t-faq{padding-bottom:clamp(3.5rem,7vw,6rem)!important}
+/* mobile: room cards keep a fixed rhythm (no stretched gaps), door counter stays inside the card */
+@media(max-width:600px){
+  .t-dp{align-content:start!important}
+  .t-door text[data-t^="FLOOR"]{transform:translateX(-84px)}
+}
