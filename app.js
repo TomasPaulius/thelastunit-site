@@ -112,7 +112,7 @@ if(!PRE){app.innerHTML=`
   <div class="t-img ph-who"><img src="img/who.webp" alt="Tomas Paulaitis, founder of The Last Unit" loading="lazy" decoding="async"></div>
   <div><span class="t-kick">Who we are</span>
     <h2 class="t-h t-h2">Named after the only finish line we count${sq}</h2>
-    <p class="t-lead">I’ve sold 700+ units face to face, and built the digital machine that brings buyers to the table. A project is done when the last unit sells. So I put everything I know into a framework built to get it there.</p>
+    <p class="t-lead">We’ve sold 700+ units face to face, and built the digital machine that brings buyers to the table. A project is done when the last unit sells. So we put everything we know into a framework built to get it there.</p>
     <div class="t-sign"><b>Tomas Paulaitis</b><span>Founder, The Last Unit</span></div>
     <div class="t-nums"><div><b>700+</b><span>units sold, in developments and resales</span></div><div><b>12</b><span>years of experience</span></div><div><b>12/12</b><span>projects sold out, start to finish</span></div></div>
   </div>
@@ -134,7 +134,6 @@ if(!PRE){app.innerHTML=`
 
 <section class="t-sec" id="projects"><div class="t-w">
   <div class="t-row"><h2 class="t-h t-h2">Sold to the last unit${sq}</h2><div class="t-pnav"><button type="button" aria-label="Previous projects">‹</button><button type="button" aria-label="Next projects">›</button></div></div>
-  <p class="t-pnote"><b>352 homes across 12 developments</b>, every one sold out. The rest of the 700+ were resale homes, sold one by one.</p>
   <div class="t-proj" aria-label="Sold projects">${P.map(p=>`<article><div class="t-img ${p[2]}"><img src="img/p${p[2].slice(-2)}.webp" alt="${p[0]}: ${p[1].toLowerCase()}, sold out" loading="lazy" decoding="async"></div><div><h3>${p[0]}</h3><p>${p[1]} · sold out</p><span class="t-meter"><i></i></span></div></article>`).join('')}</div>
 </div></section>
 
